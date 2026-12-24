@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>סטטוס יומי — מוקד שכר</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
 <style>
   :root{--bg:#f4f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#0284c7;--green:#059669;--red:#dc2626;--amber:#d97706;--border:#e2e8f0}
   html,body{overflow-x:hidden} *{box-sizing:border-box}
@@ -119,7 +119,7 @@ const topCalls=[...D.agents].sort((a,b)=>b[2]-a[2])[0];
 document.getElementById('champs').innerHTML=
   `<div style="background:#fef3c7">🚀 פריון מוביל: ${top[0]} — ${top[4]}</div>
    <div style="background:#e0f2fe">🏆 שיחות: ${topCalls[0]} — ${topCalls[2]}</div>`;
-new Chart(document.getElementById('slaChart'),{type:'doughnut',
+window.__charts=()=>{ if(typeof Chart==='undefined')return; new Chart(document.getElementById('slaChart'),{type:'doughnut',
   data:{labels:['מיד בפתיחה','זמן סביר','לפני חריגה','חורגות'],
     datasets:[{data:D.slaFocus,backgroundColor:['#f59e0b','#0284c7','#64748b','#dc2626']}]},
   options:{plugins:{legend:{position:'bottom',labels:{color:'#0f172a'}}}}});
@@ -129,7 +129,8 @@ function bars(id,labels,data,color){
     options:{plugins:{legend:{display:false}},
       scales:{x:{ticks:{color:TICK},grid:{color:GRID}},y:{ticks:{color:TICK},grid:{color:GRID}}}}});}
 bars('openChart',['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');
-bars('topicChart',D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');
+bars('topicChart',D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');};
+const cs=document.createElement('script');cs.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';cs.onload=()=>window.__charts();document.head.appendChild(cs);
 const cls=(v,good,mid)=>v>=good?'good':v>=mid?'mid':'bad';
 document.getElementById('agentsBody').innerHTML=D.agents.map(a=>
   `<tr><td>${a[0]}</td><td class="${cls(a[1],25,10)}">${a[1]}</td>
