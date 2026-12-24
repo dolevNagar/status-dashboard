@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>סטטוס יומי — מוקד שכר</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#f4f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#0284c7;--green:#059669;--red:#dc2626;--amber:#d97706;--border:#e2e8f0}
+  html,body{overflow-x:hidden} *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);padding:24px 14px}
+  .wrap{max-width:1020px;margin:auto}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
+  h1{font-size:1.6rem;margin:0 0 4px} .sub{color:var(--muted)}
+  .badge{background:#e0f2fe;color:#075985;border-radius:999px;padding:6px 14px;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-bottom:16px}
+  .kpi{border-top:4px solid var(--accent);margin-bottom:0;text-align:center}
+  .kpi .label{color:var(--muted);font-size:.9rem} .kpi .value{font-size:1.7rem;font-weight:800;margin:4px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:1.3rem}.kpis{grid-template-columns:1fr 1fr 1fr}}
+  h2{font-size:1.05rem;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:8px;border-bottom:1px solid var(--border);text-align:center}
+  th{color:var(--muted)} td:first-child{text-align:right;font-weight:600}
+  .good{background:#dcfce7}.mid{background:#fef9c3}.bad{background:#fee2e2}
+  .champ{display:flex;flex-wrap:wrap;gap:10px}
+  .champ div{flex:1;min-width:200px;border-radius:14px;padding:14px;text-align:center;font-weight:700}
+  details{margin-top:8px} summary{cursor:pointer;font-weight:700;color:var(--accent)}
+  label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
+  input,textarea{width:100%;padding:9px;border:1px solid var(--border);border-radius:10px;font-size:1rem}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 24px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px}
+  #linkOut{word-break:break-all;background:#f1f5f9;border-radius:10px;padding:10px;margin-top:12px;font-size:.85rem;display:none}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>סטטוס יומי — מוקד שכר</h1><div class="sub" id="subtitle"></div></div>
+    <div class="badge" id="slaBadge"></div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card champ" id="champs"></div>
+
+  <div class="grid">
+    <div class="card"><h2>מיקוד SLA</h2><canvas id="slaChart" height="230"></canvas></div>
+    <div class="card"><h2>פניות פתוחות לפי מצב</h2><canvas id="openChart" height="230"></canvas></div>
+  </div>
+
+  <div class="card"><h2>פניות שנפתחו היום לפי נושא</h2><canvas id="topicChart" height="200"></canvas></div>
+
+  <div class="card">
+    <h2>ביצועי נציגים</h2>
+    <table><thead><tr><th>נציג</th><th>פניות</th><th>שיחות</th><th>תיעוד</th><th>פריון</th><th>ציון</th></tr></thead>
+    <tbody id="agentsBody"></tbody></table>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>עדכון נתונים ויצירת קישור חדש</summary>
+      <p style="color:var(--muted)">ממלאים את המספרים, לוחצים "צור קישור", ומעתיקים את הקישור לקבוצה.
+      הנתונים נמצאים בתוך הקישור עצמו ולא נשמרים בשום שרת — רק מי שיש לו את הקישור רואה אותם.</p>
+      <div class="form-grid" id="formGrid"></div>
+      <label>נציגים (שורה לכל נציג: שם, פניות, שיחות, תיעוד%, פריון, ציון)</label>
+      <textarea id="agentsInput" rows="8"></textarea>
+      <button id="makeLink">צור קישור לשיתוף</button>
+      <div id="linkOut"></div>
+    </details>
+  </div>
+
+  <footer>הופק על ידי נציג 5 · הנתונים בקישור בלבד</footer>
+</div>
+
+<script>
+const DEFAULT={
+  date:"דוגמה",time:"15:00",staff:13,answerPct:100,calls:276,abandoned:0,
+  avgCall:"04:27",avgWait:"00:10",opened:272,closed:264,openNow:52,
+  slaBreach:0,slaTotal:272,answered2h:100,
+  slaFocus:[77,20,2,1],           // מיד בפתיחה, זמן סביר, לפני חריגה, חורגות
+  openByState:[15,5,9,10],        // רק נפתחו, לפני חריגה, חורג, בתוך SLA
+  topics:[["חידושים",137],["נוכחות",31],["רכיבי שכר",22],["SAP",21],["רכב",13],["מיסוי",11],["פיצולים פנסיוניים",7],["תלוש אונליין",5]],
+  agents:[
+    ["נציג 1",56,41,78,12.1,8.0],["נציג 2",29,31,55,8.6,7.0],
+    ["נציג 3",43,16,81,8.4,8.0],["נציג 4",0,35,0,5.0,1.5],
+    ["נציג 5",15,34,44,7.0,4.5],["נציג 6",17,30,77,6.7,5.5],
+    ["נציג 7",9,33,88,6.0,5.5],["נציג 8",37,4,25,5.9,3.0],
+    ["נציג 9",5,35,66,5.7,2.5],["נציג 10",9,18,94,3.9,4.0],
+    ["נציג 11",2,23,22,3.6,1.5],["נציג 12",3,0,0,0.4,1.5],
+    ["נציג 13",1,0,0,0.1,1.5],["נציג 14",0,0,0,0.0,1.5],
+    ["נציג 15",0,1,600,0.1,3.5]]
+};
+function load(){
+  try{
+    if(location.hash.length>1)
+      return JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+  }catch(e){}
+  return DEFAULT;
+}
+const D=load();
+const GRID='#e2e8f0',TICK='#64748b';
+document.getElementById('subtitle').textContent=`נתונים ליום ${D.date} לשעה ${D.time}`;
+document.getElementById('slaBadge').textContent=
+  `SLA: ${D.slaBreach} חרגו מתוך ${D.slaTotal} · ${D.answered2h}% נענו תוך שעתיים`;
+const kpi=(label,value,color)=>`<div class="card kpi" style="border-top-color:${color}">
+  <div class="label">${label}</div><div class="value">${value}</div></div>`;
+document.getElementById('kpis').innerHTML=
+  kpi('מצבת כוח אדם',D.staff,'#0284c7')+kpi('אחוז מענה',D.answerPct+'%','#059669')+
+  kpi('שיחות נכנסות',D.calls,'#0284c7')+kpi('שיחות ננטשות',D.abandoned,'#059669')+
+  kpi('אורך שיחה ממוצע',D.avgCall,'#d97706')+kpi('ממוצע המתנה',D.avgWait,'#059669')+
+  kpi('פניות שנפתחו',D.opened,'#7c3aed')+kpi('פניות שנסגרו',D.closed,'#059669')+
+  kpi('פניות פתוחות כרגע',D.openNow,'#d97706');
+const top=[...D.agents].sort((a,b)=>b[4]-a[4])[0];
+const topCalls=[...D.agents].sort((a,b)=>b[2]-a[2])[0];
+document.getElementById('champs').innerHTML=
+  `<div style="background:#fef3c7">🚀 פריון מוביל: ${top[0]} — ${top[4]}</div>
+   <div style="background:#e0f2fe">🏆 שיחות: ${topCalls[0]} — ${topCalls[2]}</div>`;
+new Chart(document.getElementById('slaChart'),{type:'doughnut',
+  data:{labels:['מיד בפתיחה','זמן סביר','לפני חריגה','חורגות'],
+    datasets:[{data:D.slaFocus,backgroundColor:['#f59e0b','#0284c7','#64748b','#dc2626']}]},
+  options:{plugins:{legend:{position:'bottom',labels:{color:'#0f172a'}}}}});
+function bars(id,labels,data,color){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:color,borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:TICK},grid:{color:GRID}},y:{ticks:{color:TICK},grid:{color:GRID}}}}});}
+bars('openChart',['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');
+bars('topicChart',D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');
+const cls=(v,good,mid)=>v>=good?'good':v>=mid?'mid':'bad';
+document.getElementById('agentsBody').innerHTML=D.agents.map(a=>
+  `<tr><td>${a[0]}</td><td class="${cls(a[1],25,10)}">${a[1]}</td>
+   <td class="${cls(a[2],30,15)}">${a[2]}</td><td class="${cls(a[3],75,45)}">${a[3]}%</td>
+   <td class="${cls(a[4],7,5)}">${a[4]}</td><td class="${cls(a[5],7,4)}">${a[5]}</td></tr>`).join('');
+
+// טופס עדכון
+const FIELDS=[['date','תאריך'],['time','שעה'],['staff','מצבת כוח אדם'],['answerPct','אחוז מענה'],
+  ['calls','שיחות נכנסות'],['abandoned','שיחות ננטשות'],['avgCall','אורך שיחה'],['avgWait','ממוצע המתנה'],
+  ['opened','פניות שנפתחו'],['closed','פניות שנסגרו'],['openNow','פניות פתוחות'],
+  ['slaBreach','חרגו SLA'],['slaTotal','מתוך'],['answered2h','נענו תוך שעתיים %']];
+document.getElementById('formGrid').innerHTML=FIELDS.map(([k,label])=>
+  `<div><label>${label}</label><input id="f_${k}" value="${D[k]}"></div>`).join('');
+document.getElementById('agentsInput').value=D.agents.map(a=>a.join(', ')).join('\n');
+document.getElementById('makeLink').onclick=()=>{
+  const out={...D};
+  FIELDS.forEach(([k])=>{const v=document.getElementById('f_'+k).value;
+    out[k]=isNaN(+v)||v.includes(':')||v.includes('.')&&k==='date'?v:+v;});
+  out.agents=document.getElementById('agentsInput').value.trim().split('\n')
+    .map(line=>line.split(',').map((x,i)=>i===0?x.trim():+x.trim()));
+  const link=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent(JSON.stringify(out))));
+  const box=document.getElementById('linkOut');
+  box.style.display='block';box.textContent=link;
+  navigator.clipboard?.writeText(link);
+  box.insertAdjacentHTML('afterbegin','<strong>הקישור הועתק:</strong><br>');
+};
+</script>
+</body>
+</html>
