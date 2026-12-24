@@ -43,7 +43,7 @@
     <div class="badge" id="slaBadge">SLA: 0 חרגו מתוך 272 · 100% נענו תוך שעתיים</div>
   </header>
 
-  <div class="kpis" id="kpis"><div class="card kpi" style="border-top-color:#0284c7"><div class="label">מצבת כוח אדם</div><div class="value">13</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">אחוז מענה</div><div class="value">100%</div></div><div class="card kpi" style="border-top-color:#0284c7"><div class="label">שיחות נכנסות</div><div class="value">276</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">שיחות ננטשות</div><div class="value">0</div></div><div class="card kpi" style="border-top-color:#d97706"><div class="label">אורך שיחה ממוצע</div><div class="value">04:27</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">ממוצע המתנה</div><div class="value">00:10</div></div><div class="card kpi" style="border-top-color:#7c3aed"><div class="label">פניות שנפתחו</div><div class="value">272</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">פניות שנסגרו</div><div class="value">264</div></div><div class="card kpi" style="border-top-color:#d97706"><div class="label">פניות פתוחות כרגע</div><div class="value">52</div></div></div>
+  <div id="banner" style="display:none;background:linear-gradient(90deg,#fef3c7,#fee2e2);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:700;text-align:center"></div><div class="kpis" id="kpis"><div class="card kpi" style="border-top-color:#0284c7"><div class="label">מצבת כוח אדם</div><div class="value">13</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">אחוז מענה</div><div class="value">100%</div></div><div class="card kpi" style="border-top-color:#0284c7"><div class="label">שיחות נכנסות</div><div class="value">276</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">שיחות ננטשות</div><div class="value">0</div></div><div class="card kpi" style="border-top-color:#d97706"><div class="label">אורך שיחה ממוצע</div><div class="value">04:27</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">ממוצע המתנה</div><div class="value">00:10</div></div><div class="card kpi" style="border-top-color:#7c3aed"><div class="label">פניות שנפתחו</div><div class="value">272</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">פניות שנסגרו</div><div class="value">264</div></div><div class="card kpi" style="border-top-color:#d97706"><div class="label">פניות פתוחות כרגע</div><div class="value">52</div></div></div>
 
   <div class="card champ" id="champs"><div style="background:#fef3c7">🚀 פריון מוביל: נציג 1 — 12.1</div><div style="background:#e0f2fe">🏆 שיחות: נציג 1 — 41</div></div>
 
@@ -115,6 +115,7 @@ function load(){
 }
 const D=load();
 const GRID='#e2e8f0',TICK='#64748b';
+if(D.banner){var bn=document.getElementById('banner');bn.style.display='block';bn.textContent=D.banner;}
 document.getElementById('subtitle').textContent=`נתונים ליום ${D.date} לשעה ${D.time}`;
 document.getElementById('slaBadge').textContent=
   `SLA: ${D.slaBreach} חרגו מתוך ${D.slaTotal} · ${D.answered2h}% נענו תוך שעתיים`;
