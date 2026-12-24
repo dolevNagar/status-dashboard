@@ -141,7 +141,7 @@ function bars(id,labels,data,color){
     data:{labels,datasets:[{data,backgroundColor:color,borderRadius:6}]},
     options:{plugins:{legend:{display:false}},
       scales:{x:{ticks:{color:TICK},grid:{color:GRID}},y:{ticks:{color:TICK},grid:{color:GRID}}}}});}
-bars('openChart',['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');
+if(D.openByState)bars('openChart',['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');
 bars('topicChart',D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');};
 const cs=document.createElement('script');cs.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';cs.onload=()=>window.__charts();document.head.appendChild(cs);
 
@@ -153,7 +153,7 @@ function barRows(el,labels,data,color){
   while(n && n.tagName!=='CANVAS'){const t=n;n=n.nextElementSibling;t.style.display='none';}
 }
 barRows(document.getElementById('slaBars'),['מיד בפתיחה','זמן סביר','לפני חריגה','חורגות'],D.slaFocus,'#f59e0b');
-barRows(document.getElementById('openBars'),['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');
+if(D.openByState)barRows(document.getElementById('openBars'),['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');else document.getElementById('openBars').innerHTML='<div style="color:#64748b">לא הוזן פילוח לפי מצב</div>';
 barRows(document.getElementById('topicBars'),D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');
 
 const cls=(v,good,mid)=>v>=good?'good':v>=mid?'mid':'bad';
@@ -226,7 +226,7 @@ const FIELDS=[['date','תאריך'],['time','שעה'],['staff','מצבת כוח 
 document.getElementById('formGrid').innerHTML=FIELDS.map(([k,label])=>
   `<div><label>${label}</label><input id="f_${k}" value="${D[k]}"></div>`).join('');
 document.getElementById('slaFocusInput').value=D.slaFocus.join(', ');
-document.getElementById('openByStateInput').value=D.openByState.join(', ');
+document.getElementById('openByStateInput').value=(D.openByState||[]).join(', ');
 document.getElementById('topicsInput').value=D.topics.map(t=>t.join(', ')).join('\n');
 document.getElementById('agentsInput').value=D.agents.map(a=>a.join(', ')).join('\n');
 document.getElementById('prevInput').value=D.prev?JSON.stringify(D.prev):'';
