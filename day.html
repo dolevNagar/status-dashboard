@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>סטטוס יומי — מוקד שכר</title>
+
+<style>
+  :root{--bg:#f4f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#0284c7;--green:#059669;--red:#dc2626;--amber:#d97706;--border:#e2e8f0}
+  html,body{overflow-x:hidden} *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);padding:24px 14px}
+  .wrap{max-width:1020px;margin:auto}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
+  h1{font-size:1.6rem;margin:0 0 4px} .sub{color:var(--muted)}
+  .badge{background:#e0f2fe;color:#075985;border-radius:999px;padding:6px 14px;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(15,23,42,.06);margin-bottom:16px}
+  .kpi{border-top:4px solid var(--accent);margin-bottom:0;text-align:center}
+  .kpi .label{color:var(--muted);font-size:.9rem} .kpi .value{font-size:1.7rem;font-weight:800;margin:4px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:1.3rem}.kpis{grid-template-columns:1fr 1fr 1fr}}
+  h2{font-size:1.05rem;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:8px;border-bottom:1px solid var(--border);text-align:center}
+  th{color:var(--muted)} td:first-child{text-align:right;font-weight:600}
+  .good{background:#dcfce7}.mid{background:#fef9c3}.bad{background:#fee2e2}
+  .champ{display:flex;flex-wrap:wrap;gap:10px}
+  .champ div{flex:1;min-width:200px;border-radius:14px;padding:14px;text-align:center;font-weight:700}
+  details{margin-top:8px} summary{cursor:pointer;font-weight:700;color:var(--accent)}
+  label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
+  input,textarea{width:100%;padding:9px;border:1px solid var(--border);border-radius:10px;font-size:1rem}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 24px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px}
+  #linkOut{word-break:break-all;background:#f1f5f9;border-radius:10px;padding:10px;margin-top:12px;font-size:.85rem;display:none}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="errbox" style="display:none;background:#fee2e2;color:#991b1b;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700"></div><script>window.onerror=function(m,src,line){var e=document.getElementById("errbox");e.style.display="block";e.textContent="שגיאת טעינה: "+m+" (שורה "+line+")";};</script>
+  <header>
+    <div><h1>סטטוס יומי — מוקד שכר</h1><div class="sub" id="subtitle">נתונים לדוגמה לשעה 15:00</div></div>
+    <div class="badge" id="slaBadge">SLA: 0 חרגו מתוך 272 · 100% נענו תוך שעתיים</div>
+  </header>
+
+  <div id="banner" style="display:none;background:linear-gradient(90deg,#fef3c7,#fee2e2);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:700;text-align:center"></div><div class="kpis" id="kpis"><div class="card kpi" style="border-top-color:#0284c7"><div class="label">מצבת כוח אדם</div><div class="value">13</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">אחוז מענה</div><div class="value">100%</div></div><div class="card kpi" style="border-top-color:#0284c7"><div class="label">שיחות נכנסות</div><div class="value">276</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">שיחות ננטשות</div><div class="value">0</div></div><div class="card kpi" style="border-top-color:#d97706"><div class="label">אורך שיחה ממוצע</div><div class="value">04:27</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">ממוצע המתנה</div><div class="value">00:10</div></div><div class="card kpi" style="border-top-color:#7c3aed"><div class="label">פניות שנפתחו</div><div class="value">272</div></div><div class="card kpi" style="border-top-color:#059669"><div class="label">פניות שנסגרו</div><div class="value">264</div></div><div class="card kpi" style="border-top-color:#d97706"><div class="label">פניות פתוחות כרגע</div><div class="value">52</div></div></div>
+
+  <div class="card champ" id="champs"><div style="background:#fef3c7">🚀 פריון מוביל: נציג 1 — 12.1</div><div style="background:#e0f2fe">🏆 שיחות: נציג 1 — 41</div></div>
+
+  <div id="trend"></div>
+
+  <div class="grid">
+    <div class="card"><h2>מיקוד SLA</h2><div id="slaBars"></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">מיד בפתיחה</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:100%;background:#f59e0b;border-radius:6px"></span></span><strong>77</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">זמן סביר</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:26%;background:#f59e0b;border-radius:6px"></span></span><strong>20</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">לפני חריגה</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:3%;background:#f59e0b;border-radius:6px"></span></span><strong>2</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">חורגות</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:1%;background:#f59e0b;border-radius:6px"></span></span><strong>1</strong></div><canvas id="slaChart" height="1" style="display:none"></canvas></div>
+    <div class="card"><h2>פניות פתוחות לפי מצב</h2><div id="openBars"></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">רק נפתחו</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:100%;background:#0284c7;border-radius:6px"></span></span><strong>15</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">לפני חריגה</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:33%;background:#0284c7;border-radius:6px"></span></span><strong>5</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">חורג</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:60%;background:#0284c7;border-radius:6px"></span></span><strong>9</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">בתוך SLA</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:67%;background:#0284c7;border-radius:6px"></span></span><strong>10</strong></div><canvas id="openChart" height="1" style="display:none"></canvas></div>
+  </div>
+
+  <div class="card"><h2>פניות שנפתחו היום לפי נושא</h2><div id="topicBars"></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">חידושים</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:100%;background:#7c3aed;border-radius:6px"></span></span><strong>137</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">נוכחות</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:23%;background:#7c3aed;border-radius:6px"></span></span><strong>31</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">רכיבי שכר</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:16%;background:#7c3aed;border-radius:6px"></span></span><strong>22</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">SAP</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:15%;background:#7c3aed;border-radius:6px"></span></span><strong>21</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">רכב</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:9%;background:#7c3aed;border-radius:6px"></span></span><strong>13</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">מיסוי</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:8%;background:#7c3aed;border-radius:6px"></span></span><strong>11</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">פיצולים פנסיוניים</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:5%;background:#7c3aed;border-radius:6px"></span></span><strong>7</strong></div><div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">תלוש אונליין</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:4%;background:#7c3aed;border-radius:6px"></span></span><strong>5</strong></div><canvas id="topicChart" height="1" style="display:none"></canvas></div>
+
+  <div class="card">
+    <h2>ביצועי נציגים</h2>
+    <table><thead><tr><th>נציג</th><th>פניות</th><th>שיחות</th><th>תיעוד</th><th>פריון</th><th>ציון</th></tr></thead>
+    <tbody id="agentsBody"><tr><td>נציג 1</td><td class="good">56</td><td class="good">41</td><td class="good">78%</td><td class="good">12.1</td><td class="good">8.0</td></tr><tr><td>נציג 2</td><td class="good">29</td><td class="good">31</td><td class="mid">55%</td><td class="good">8.6</td><td class="good">7.0</td></tr><tr><td>נציג 3</td><td class="good">43</td><td class="mid">16</td><td class="good">81%</td><td class="good">8.4</td><td class="good">8.0</td></tr><tr><td>נציג 4</td><td class="bad">0</td><td class="good">35</td><td class="bad">0%</td><td class="mid">5.0</td><td class="bad">1.5</td></tr><tr><td>נציג 5</td><td class="mid">15</td><td class="good">34</td><td class="bad">44%</td><td class="good">7.0</td><td class="mid">4.5</td></tr><tr><td>נציג 6</td><td class="mid">17</td><td class="good">30</td><td class="good">77%</td><td class="mid">6.7</td><td class="mid">5.5</td></tr><tr><td>נציג 7</td><td class="bad">9</td><td class="good">33</td><td class="good">88%</td><td class="mid">6.0</td><td class="mid">5.5</td></tr><tr><td>נציג 8</td><td class="good">37</td><td class="bad">4</td><td class="bad">25%</td><td class="mid">5.9</td><td class="bad">3.0</td></tr><tr><td>נציג 9</td><td class="bad">5</td><td class="good">35</td><td class="mid">66%</td><td class="mid">5.7</td><td class="bad">2.5</td></tr><tr><td>נציג 10</td><td class="bad">9</td><td class="mid">18</td><td class="good">94%</td><td class="bad">3.9</td><td class="mid">4.0</td></tr><tr><td>נציג 11</td><td class="bad">2</td><td class="mid">23</td><td class="bad">22%</td><td class="bad">3.6</td><td class="bad">1.5</td></tr><tr><td>נציג 12</td><td class="bad">3</td><td class="bad">0</td><td class="bad">0%</td><td class="bad">0.4</td><td class="bad">1.5</td></tr><tr><td>נציג 13</td><td class="bad">1</td><td class="bad">0</td><td class="bad">0%</td><td class="bad">0.1</td><td class="bad">1.5</td></tr><tr><td>נציג 14</td><td class="bad">0</td><td class="bad">0</td><td class="bad">0%</td><td class="bad">0.0</td><td class="bad">1.5</td></tr><tr><td>נציג 15</td><td class="bad">0</td><td class="bad">1</td><td class="good">600%</td><td class="bad">0.1</td><td class="bad">3.5</td></tr></tbody></table>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>עדכון נתונים ויצירת קישור חדש</summary>
+      <p style="color:var(--muted)">ממלאים את המספרים, לוחצים "צור קישור", ומעתיקים את הקישור לקבוצה.
+      הנתונים נמצאים בתוך הקישור עצמו ולא נשמרים בשום שרת — רק מי שיש לו את הקישור רואה אותם.</p>
+      <div class="form-grid" id="formGrid"></div>
+      <label>מיקוד SLA (מיד בפתיחה, זמן סביר, לפני חריגה, חורגות — מופרד בפסיקים)</label>
+      <input id="slaFocusInput" style="width:100%">
+      <label>פניות פתוחות לפי מצב (רק נפתחו, לפני חריגה, חורג, בתוך SLA — מופרד בפסיקים)</label>
+      <input id="openByStateInput" style="width:100%">
+      <label>פניות לפי נושא (שורה לכל נושא: שם, מספר)</label>
+      <textarea id="topicsInput" rows="6"></textarea>
+      <label>נציגים (שורה לכל נציג: שם, פניות, שיחות, תיעוד%, פריון, ציון)</label>
+      <textarea id="agentsInput" rows="8"></textarea>
+      <label>נתוני צהריים להשוואת מגמות (JSON, לא חובה — Muse ממלא בקישור)</label>
+      <textarea id="prevInput" rows="3" placeholder='{"time":"12:00","calls":0,"opened":0,"closed":0,"openNow":0,"topics":[],"agents":[]}'></textarea>
+      <label>מלאי פתוח בתחילת היום (JSON, לא חובה)</label>
+      <textarea id="baselineInput" rows="3"></textarea>
+      <button id="makeLink">צור קישור לשיתוף</button>
+      <div id="linkOut"></div>
+    </details>
+  </div>
+
+  <footer>הנתונים נמצאים בקישור בלבד</footer>
+</div>
+
+<script>
+const DEFAULT={
+  date:"דוגמה",time:"15:00",staff:13,answerPct:100,calls:276,abandoned:0,
+  avgCall:"04:27",avgWait:"00:10",opened:272,closed:264,openNow:52,
+  slaBreach:0,slaTotal:272,answered2h:100,
+  slaFocus:[77,20,2,1],           // מיד בפתיחה, זמן סביר, לפני חריגה, חורגות
+  openByState:[15,5,9,10],        // רק נפתחו, לפני חריגה, חורג, בתוך SLA
+  topics:[["חידושים",137],["נוכחות",31],["רכיבי שכר",22],["SAP",21],["רכב",13],["מיסוי",11],["פיצולים פנסיוניים",7],["תלוש אונליין",5]],
+  agents:[
+    ["נציג 1",56,41,78,12.1,8.0],["נציג 2",29,31,55,8.6,7.0],
+    ["נציג 3",43,16,81,8.4,8.0],["נציג 4",0,35,0,5.0,1.5],
+    ["נציג 5",15,34,44,7.0,4.5],["נציג 6",17,30,77,6.7,5.5],
+    ["נציג 7",9,33,88,6.0,5.5],["נציג 8",37,4,25,5.9,3.0],
+    ["נציג 9",5,35,66,5.7,2.5],["נציג 10",9,18,94,3.9,4.0],
+    ["נציג 11",2,23,22,3.6,1.5],["נציג 12",3,0,0,0.4,1.5],
+    ["נציג 13",1,0,0,0.1,1.5],["נציג 14",0,0,0,0.0,1.5],
+    ["נציג 15",0,1,600,0.1,3.5]]
+};
+function load(){
+  try{
+    if(location.hash.length>1)
+      return JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+  }catch(e){}
+  return DEFAULT;
+}
+const D=load();
+const GRID='#e2e8f0',TICK='#64748b';
+if(D.banner){var bn=document.getElementById('banner');bn.style.display='block';bn.textContent=D.banner;}
+document.getElementById('subtitle').textContent=`נתונים ליום ${D.date} לשעה ${D.time}`;
+document.getElementById('slaBadge').textContent=
+  `SLA: ${D.slaBreach} חרגו מתוך ${D.slaTotal} · ${D.answered2h}% נענו תוך שעתיים`;
+const kpi=(label,value,color)=>`<div class="card kpi" style="border-top-color:${color}">
+  <div class="label">${label}</div><div class="value">${value}</div></div>`;
+document.getElementById('kpis').innerHTML=
+  kpi('מצבת כוח אדם',D.staff,'#0284c7')+kpi('אחוז מענה',D.answerPct+'%','#059669')+
+  kpi('שיחות נכנסות',D.calls,'#0284c7')+kpi('שיחות ננטשות',D.abandoned,'#059669')+
+  kpi('אורך שיחה ממוצע',D.avgCall,'#d97706')+kpi('ממוצע המתנה',D.avgWait,'#059669')+
+  kpi('פניות שנפתחו',D.opened,'#7c3aed')+kpi('פניות שנסגרו',D.closed,'#059669')+
+  kpi('פניות פתוחות כרגע',D.openNow,'#d97706');
+const topProd=[...D.agents].sort((a,b)=>b[4]-a[4])[0];
+const topCalls=[...D.agents].sort((a,b)=>b[2]-a[2])[0];
+document.getElementById('champs').innerHTML=
+  `<div style="background:#fef3c7">🚀 פריון מוביל: ${topProd[0]} — ${topProd[4]}</div>
+   <div style="background:#e0f2fe">🏆 שיחות: ${topCalls[0]} — ${topCalls[2]}</div>`;
+window.__charts=()=>{ if(typeof Chart==='undefined')return; new Chart(document.getElementById('slaChart'),{type:'doughnut',
+  data:{labels:['מיד בפתיחה','זמן סביר','לפני חריגה','חורגות'],
+    datasets:[{data:D.slaFocus,backgroundColor:['#f59e0b','#0284c7','#64748b','#dc2626']}]},
+  options:{plugins:{legend:{position:'bottom',labels:{color:'#0f172a'}}}}});
+function bars(id,labels,data,color){
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:color,borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:TICK},grid:{color:GRID}},y:{ticks:{color:TICK},grid:{color:GRID}}}}});}
+if(D.openByState)bars('openChart',['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');
+bars('topicChart',D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');};
+const cs=document.createElement('script');cs.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';cs.onload=()=>window.__charts();document.head.appendChild(cs);
+
+function barRows(el,labels,data,color){
+  const max=Math.max(...data,1);
+  el.innerHTML=labels.map((l,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:110px;font-size:.9rem">${l}</span><span style="flex:1;background:#e2e8f0;border-radius:6px"><span style="display:block;height:18px;width:${Math.round(data[i]/max*100)}%;background:${color};border-radius:6px"></span></span><strong>${data[i]}</strong></div>`).join('');
+  // hide the hard-coded example rows that follow the container
+  let n=el.nextElementSibling;
+  while(n && n.tagName!=='CANVAS'){const t=n;n=n.nextElementSibling;t.style.display='none';}
+}
+barRows(document.getElementById('slaBars'),['מיד בפתיחה','זמן סביר','לפני חריגה','חורגות'],D.slaFocus,'#f59e0b');
+if(D.openByState)barRows(document.getElementById('openBars'),['רק נפתחו','לפני חריגה','חורג','בתוך SLA'],D.openByState,'#0284c7');else document.getElementById('openBars').innerHTML='<div style="color:#64748b">לא הוזן פילוח לפי מצב</div>';
+barRows(document.getElementById('topicBars'),D.topics.map(t=>t[0]),D.topics.map(t=>t[1]),'#7c3aed');
+
+const cls=(v,good,mid)=>v>=good?'good':v>=mid?'mid':'bad';
+document.getElementById('agentsBody').innerHTML=D.agents.map(a=>
+  `<tr><td>${a[0]}</td><td class="${cls(a[1],25,10)}">${a[1]}</td>
+   <td class="${cls(a[2],30,15)}">${a[2]}</td><td class="${cls(a[3],75,45)}">${a[3]}%</td>
+   <td class="${cls(a[4],7,5)}">${a[4]}</td><td class="${cls(a[5],7,4)}">${a[5]}</td></tr>`).join('');
+
+
+// מגמות: צהריים -> סוף יום + מלאי פתיחה
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const delta=(now,before,invert=false)=>{
+  if(now==null||before==null||isNaN(now)||isNaN(before))return '';
+  const d=now-before, arrow=d>0?'▲':d<0?'▼':'■';
+  const good=invert?d<0:d>0, bad=invert?d>0:d<0;
+  const bg=d===0?'#f1f5f9':good?'#dcfce7':'#fee2e2';
+  return `<span style="background:${bg};border-radius:999px;padding:2px 10px;font-weight:700">${arrow} ${d>0?'+':''}${d}</span>`;
+};
+const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?+m[1]*60+ +m[2]:null;};
+function renderTrend(){
+  const el=document.getElementById('trend'); let html='';
+  const P=D.prev, B=D.baseline;
+  if(P){
+    const hrs=((toMin(D.time)??0)-(toMin(P.time)??0))/60;
+    const pace=(now,before)=>hrs>0&&now!=null&&before!=null?` · ${((now-before)/hrs).toFixed(1)} לשעה`:'';
+    const rows=[
+      ['שיחות נכנסות',P.calls,D.calls,false],['פניות שנפתחו',P.opened,D.opened,false],
+      ['פניות שנסגרו',P.closed,D.closed,false],['פניות פתוחות כרגע',P.openNow,D.openNow,true]
+    ].filter(r=>r[1]!=null&&r[2]!=null);
+    html+=`<div class="card"><h2>📈 מגמות מהצהריים (${esc(P.time||'')} ← ${esc(D.time)})</h2>`+
+      rows.map(([l,b,n,inv])=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span>${l}</span><span>${b} ← <strong>${n}</strong> ${delta(n,b,inv)}<span style="color:var(--muted)">${inv?'':pace(n,b)}</span></span></div>`).join('');
+    if(Array.isArray(P.topics)&&P.topics.length&&Array.isArray(D.topics)){
+      const before=new Map(P.topics.map(t=>[t[0],t[1]]));
+      html+=`<h2 style="margin-top:14px">שינוי לפי נושא מהצהריים</h2>`+D.topics.map(t=>
+        `<div style="display:flex;justify-content:space-between;padding:5px 0"><span>${esc(t[0])}</span><span>${before.get(t[0])??'—'} ← <strong>${t[1]}</strong> ${before.has(t[0])?delta(t[1],before.get(t[0])):''}</span></div>`).join('');
+    }
+    if(Array.isArray(P.agents)&&P.agents.length){
+      const before=new Map(P.agents.map(a=>[a[0],a]));
+      const diffs=D.agents.filter(a=>before.has(a[0])).map(a=>{
+        const b=before.get(a[0]);return {name:a[0],tickets:a[1]-b[1],calls:a[2]-b[2]};})
+        .sort((x,y)=>(y.tickets+y.calls)-(x.tickets+x.calls));
+      if(diffs.length){
+        const topProd=diffs.slice(0,3), slow=diffs.filter(d=>d.tickets+d.calls<=0);
+        html+=`<h2 style="margin-top:14px">נציגים מאז הצהריים</h2>
+        <div style="background:#dcfce7;border-radius:12px;padding:10px;margin-bottom:8px">🚀 הוסיפו הכי הרבה: ${topDiffs.map(d=>`${esc(d.name)} (+${d.tickets} פניות, +${d.calls} שיחות)`).join(' · ')}</div>`+
+        (slow.length?`<div style="background:#fef9c3;border-radius:12px;padding:10px;margin-bottom:8px">🐢 בלי תוספת מאז הצהריים: ${slow.map(d=>esc(d.name)).join(', ')}</div>`:'')+
+        `<table><thead><tr><th>נציג</th><th>פניות שנוספו</th><th>שיחות שנוספו</th></tr></thead><tbody>`+
+        diffs.map(d=>`<tr><td>${esc(d.name)}</td><td>${delta(d.tickets,0)}</td><td>${delta(d.calls,0)}</td></tr>`).join('')+
+        `</tbody></table>`;
+      }
+    }
+    html+='</div>';
+  }
+  if(B&&Array.isArray(B.topics)){
+    const total=B.openNow??B.topics.reduce((a,t)=>a+t[1],0);
+    html+=`<div class="card"><h2>🌅 מלאי פתוח בתחילת היום (${esc(B.time||'06:00')}) — ${total} פניות</h2>`+
+      (D.openNow!=null?`<p style="margin:4px 0 10px">פתוחות כרגע: <strong>${D.openNow}</strong> ${delta(D.openNow,total,true)} מול תחילת היום</p>`:'')+
+      [...B.topics].sort((a,b)=>b[1]-a[1]).map(t=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><span>${esc(t[0])}</span><strong>${t[1]}</strong></div>`).join('')+
+      `<p style="color:var(--muted);font-size:.85rem">הפירוט לפי נושא הוא מלאי פתוח בתחילת היום; לא מחסרים ממנו פניות שנפתחו היום לפי נושא, כי אלה שני מדדים שונים.</p></div>`;
+  }
+  el.innerHTML=html;
+}
+renderTrend();
+
+// טופס עדכון
+const FIELDS=[['date','תאריך'],['time','שעה'],['staff','מצבת כוח אדם'],['answerPct','אחוז מענה'],
+  ['calls','שיחות נכנסות'],['abandoned','שיחות ננטשות'],['avgCall','אורך שיחה'],['avgWait','ממוצע המתנה'],
+  ['opened','פניות שנפתחו'],['closed','פניות שנסגרו'],['openNow','פניות פתוחות'],
+  ['slaBreach','חרגו SLA'],['slaTotal','מתוך'],['answered2h','נענו תוך שעתיים %']];
+document.getElementById('formGrid').innerHTML=FIELDS.map(([k,label])=>
+  `<div><label>${label}</label><input id="f_${k}" value="${D[k]}"></div>`).join('');
+document.getElementById('slaFocusInput').value=D.slaFocus.join(', ');
+document.getElementById('openByStateInput').value=(D.openByState||[]).join(', ');
+document.getElementById('topicsInput').value=D.topics.map(t=>t.join(', ')).join('\n');
+document.getElementById('agentsInput').value=D.agents.map(a=>a.join(', ')).join('\n');
+document.getElementById('prevInput').value=D.prev?JSON.stringify(D.prev):'';
+document.getElementById('baselineInput').value=D.baseline?JSON.stringify(D.baseline):'';
+document.getElementById('makeLink').onclick=()=>{
+  const out={...D};
+  FIELDS.forEach(([k])=>{const v=document.getElementById('f_'+k).value;
+    out[k]=isNaN(+v)||v.includes(':')||v.includes('.')&&k==='date'?v:+v;});
+  const nums=id=>document.getElementById(id).value.split(',').map(x=>+x.trim()||0);
+  out.slaFocus=nums('slaFocusInput'); out.openByState=nums('openByStateInput');
+  out.topics=document.getElementById('topicsInput').value.trim().split('\n').filter(Boolean)
+    .map(line=>{const i=line.lastIndexOf(',');return [line.slice(0,i).trim(),+line.slice(i+1).trim()||0];});
+  out.agents=document.getElementById('agentsInput').value.trim().split('\n')
+    .map(line=>line.split(',').map((x,i)=>i===0?x.trim():+x.trim()));
+  try{out.prev=document.getElementById('prevInput').value.trim()?JSON.parse(document.getElementById('prevInput').value):undefined;}catch(e){alert('נתוני הצהריים אינם JSON תקין');return;}
+  try{out.baseline=document.getElementById('baselineInput').value.trim()?JSON.parse(document.getElementById('baselineInput').value):undefined;}catch(e){alert('נתוני תחילת היום אינם JSON תקין');return;}
+  const link=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent(JSON.stringify(out))));
+  const box=document.getElementById('linkOut');
+  box.style.display='block';box.textContent=link;
+  navigator.clipboard?.writeText(link);
+  box.insertAdjacentHTML('afterbegin','<strong>הקישור הועתק:</strong><br>');
+};
+</script>
+</body>
+</html>
