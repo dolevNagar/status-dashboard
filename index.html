@@ -126,10 +126,10 @@ document.getElementById('kpis').innerHTML=
   kpi('אורך שיחה ממוצע',D.avgCall,'#d97706')+kpi('ממוצע המתנה',D.avgWait,'#059669')+
   kpi('פניות שנפתחו',D.opened,'#7c3aed')+kpi('פניות שנסגרו',D.closed,'#059669')+
   kpi('פניות פתוחות כרגע',D.openNow,'#d97706');
-const top=[...D.agents].sort((a,b)=>b[4]-a[4])[0];
+const topProd=[...D.agents].sort((a,b)=>b[4]-a[4])[0];
 const topCalls=[...D.agents].sort((a,b)=>b[2]-a[2])[0];
 document.getElementById('champs').innerHTML=
-  `<div style="background:#fef3c7">🚀 פריון מוביל: ${top[0]} — ${top[4]}</div>
+  `<div style="background:#fef3c7">🚀 פריון מוביל: ${topProd[0]} — ${topProd[4]}</div>
    <div style="background:#e0f2fe">🏆 שיחות: ${topCalls[0]} — ${topCalls[2]}</div>`;
 window.__charts=()=>{ if(typeof Chart==='undefined')return; new Chart(document.getElementById('slaChart'),{type:'doughnut',
   data:{labels:['מיד בפתיחה','זמן סביר','לפני חריגה','חורגות'],
@@ -195,9 +195,9 @@ function renderTrend(){
         const b=before.get(a[0]);return {name:a[0],tickets:a[1]-b[1],calls:a[2]-b[2]};})
         .sort((x,y)=>(y.tickets+y.calls)-(x.tickets+x.calls));
       if(diffs.length){
-        const top=diffs.slice(0,3), slow=diffs.filter(d=>d.tickets+d.calls<=0);
+        const topProd=diffs.slice(0,3), slow=diffs.filter(d=>d.tickets+d.calls<=0);
         html+=`<h2 style="margin-top:14px">נציגים מאז הצהריים</h2>
-        <div style="background:#dcfce7;border-radius:12px;padding:10px;margin-bottom:8px">🚀 הוסיפו הכי הרבה: ${top.map(d=>`${esc(d.name)} (+${d.tickets} פניות, +${d.calls} שיחות)`).join(' · ')}</div>`+
+        <div style="background:#dcfce7;border-radius:12px;padding:10px;margin-bottom:8px">🚀 הוסיפו הכי הרבה: ${topDiffs.map(d=>`${esc(d.name)} (+${d.tickets} פניות, +${d.calls} שיחות)`).join(' · ')}</div>`+
         (slow.length?`<div style="background:#fef9c3;border-radius:12px;padding:10px;margin-bottom:8px">🐢 בלי תוספת מאז הצהריים: ${slow.map(d=>esc(d.name)).join(', ')}</div>`:'')+
         `<table><thead><tr><th>נציג</th><th>פניות שנוספו</th><th>שיחות שנוספו</th></tr></thead><tbody>`+
         diffs.map(d=>`<tr><td>${esc(d.name)}</td><td>${delta(d.tickets,0)}</td><td>${delta(d.calls,0)}</td></tr>`).join('')+
